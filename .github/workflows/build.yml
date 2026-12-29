@@ -1,0 +1,9 @@
+name: macOS
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: xcodebuild -project RunningMonitor.xcodeproj -scheme RunningMonitor -configuration Release -destination 'platform=macOS' build
